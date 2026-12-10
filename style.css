@@ -1,0 +1,180 @@
+@import url("https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;600&family=Press+Start+2P&display=swap");
+
+/* ===== COLORES: cambia uno aquí y cambia en toda la web ===== */
+:root {
+  --fondo: #150a28;
+  --panel: #22123f;
+  --borde: #4b2c85;
+  --moneda: #ffcb2e;
+  --moneda-sombra: #b8770a;
+  --texto: #ece4ff;
+  --texto-suave: #b9a8dc;
+  --titulos: "Press Start 2P", "Courier New", monospace;
+  --normal: "Chakra Petch", system-ui, sans-serif;
+}
+
+/* ===== BASE ===== */
+* { box-sizing: border-box; margin: 0; }
+
+body {
+  background: var(--fondo);
+  color: var(--texto);
+  font: 400 1.125rem/1.6 var(--normal);
+}
+
+h1, h2, h3 { font-family: var(--titulos); font-weight: 400; text-wrap: balance; }
+
+/* ===== CABECERA: cielo con estrellas y suelo de bloques ===== */
+header {
+  position: relative;
+  padding: 7rem 1.5rem 9rem;
+  text-align: center;
+  background:
+    linear-gradient(var(--texto-suave) 0 0) 12% 22% / 4px 4px,
+    linear-gradient(var(--moneda) 0 0) 24% 58% / 6px 6px,
+    linear-gradient(var(--texto-suave) 0 0) 38% 14% / 4px 4px,
+    linear-gradient(var(--texto-suave) 0 0) 67% 20% / 6px 6px,
+    linear-gradient(var(--texto-suave) 0 0) 83% 72% / 4px 4px,
+    linear-gradient(var(--moneda) 0 0) 90% 16% / 4px 4px,
+    linear-gradient(var(--texto-suave) 0 0) 6% 66% / 6px 6px,
+    linear-gradient(#150a28, #351a66);
+  background-repeat: no-repeat;
+}
+
+header::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 48px;
+  background:
+    linear-gradient(var(--moneda) 0 0) top / 100% 8px no-repeat,
+    repeating-linear-gradient(90deg, transparent 0 44px, var(--fondo) 44px 48px),
+    var(--borde);
+}
+
+h1 {
+  color: var(--moneda);
+  font-size: clamp(1.6rem, 6vw, 3.5rem);
+  line-height: 1.35;
+  text-shadow: 4px 4px 0 var(--moneda-sombra);
+}
+
+header p { margin-top: 1.5rem; font-size: 1.3rem; }
+
+/* ===== CONTENIDO ===== */
+main { max-width: 960px; margin: 0 auto; padding: 5rem 1.5rem; }
+section + section { margin-top: 5rem; }
+
+h2 {
+  margin-bottom: 1.75rem;
+  color: var(--moneda);
+  font-size: clamp(1.05rem, 3.5vw, 1.4rem);
+  line-height: 1.5;
+}
+
+#sobre-mi p { max-width: 60ch; font-size: 1.2rem; }
+#sobre-mi p + p { margin-top: 1rem; }
+
+/* ===== PROYECTOS: tarjetas ===== */
+#lo-que-he-hecho { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.75rem; }
+#lo-que-he-hecho h2 { grid-column: 1 / -1; margin-bottom: 0; }
+
+article {
+  padding: 1.75rem;
+  background: var(--panel);
+  border: 4px solid var(--borde);
+  box-shadow: 8px 8px 0 #0b0417;
+  transition: transform .12s steps(3), border-color .12s;
+}
+
+article:hover { transform: translateY(-8px); border-color: var(--moneda); }
+article h3 { font-size: .95rem; line-height: 1.6; }
+article p { margin-top: .75rem; color: var(--texto-suave); }
+
+/* ===== ME GUSTA: cada gusto, con su moneda ===== */
+#me-gusta ul { display: flex; flex-wrap: wrap; gap: 1rem 2.5rem; padding: 0; list-style: none; }
+#me-gusta li { display: flex; align-items: center; gap: .75rem; font-size: 1.2rem; }
+
+#me-gusta li::before {
+  content: "";
+  width: 20px;
+  height: 24px;
+  background: linear-gradient(var(--moneda-sombra) 0 0) center / 4px 12px no-repeat var(--moneda);
+  clip-path: polygon(4px 0, 16px 0, 16px 4px, 20px 4px, 20px 20px, 16px 20px, 16px 24px, 4px 24px, 4px 20px, 0 20px, 0 4px, 4px 4px);
+}
+
+/* ===== PIE ===== */
+footer { padding: 4rem 1.5rem; text-align: center; background: var(--panel); border-top: 4px solid var(--borde); }
+a { color: var(--moneda); text-underline-offset: 4px; }
+a:hover, a:focus-visible { background: var(--moneda); color: var(--fondo); outline: none; }
+
+/* ===== MÓVIL ===== */
+@media (max-width: 640px) {
+  header { padding: 5rem 1.25rem 7rem; }
+  main { padding: 3.5rem 1.25rem; }
+  #lo-que-he-hecho { grid-template-columns: 1fr; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  article { transition: none; }
+}
+
+/* ===== MINIJUEGO DE LA CABECERA (lo mueve script.js) ===== */
+header { overflow: hidden; cursor: pointer; touch-action: manipulation; user-select: none; }
+
+header .marcador {
+  position: absolute;
+  top: 1.5rem;
+  right: 1.5rem;
+  margin: 0;
+  color: var(--moneda);
+  font: 400 .8rem/1 var(--titulos);
+}
+
+.croqueta, .moneda { position: absolute; bottom: 48px; }
+.croqueta { left: 18%; width: 40px; height: 36px; }
+
+.croqueta::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 4px;
+  background:
+    linear-gradient(#2a1203 0 0) 20px 10px / 4px 8px no-repeat,
+    linear-gradient(#2a1203 0 0) 30px 10px / 4px 8px no-repeat,
+    linear-gradient(#f2b65c 0 0) 8px 4px / 8px 4px no-repeat,
+    linear-gradient(#a85a1a 0 0) bottom / 100% 8px no-repeat,
+    #d98a35;
+  clip-path: polygon(8px 0, 32px 0, 32px 4px, 36px 4px, 36px 8px, 40px 8px, 40px 24px, 36px 24px, 36px 28px, 32px 28px, 32px 32px, 8px 32px, 8px 28px, 4px 28px, 4px 24px, 0 24px, 0 8px, 4px 8px, 4px 4px, 8px 4px);
+}
+
+.croqueta::after {
+  content: "";
+  position: absolute;
+  inset: auto 8px 0;
+  height: 4px;
+  background: linear-gradient(var(--texto) 0 0) left / 8px 4px no-repeat, linear-gradient(var(--texto) 0 0) right / 8px 4px no-repeat;
+}
+
+.moneda {
+  left: 0;
+  width: 20px;
+  height: 24px;
+  background: linear-gradient(var(--moneda-sombra) 0 0) center / 4px 12px no-repeat var(--moneda);
+  clip-path: polygon(4px 0, 16px 0, 16px 4px, 20px 4px, 20px 20px, 16px 20px, 16px 24px, 4px 24px, 4px 20px, 0 20px, 0 4px, 4px 4px);
+}
+
+.saltar {
+  margin-top: 1.75rem;
+  padding: .9rem 1.2rem;
+  border: 0;
+  background: var(--moneda);
+  color: var(--fondo);
+  box-shadow: 4px 4px 0 var(--moneda-sombra);
+  font: 400 .8rem/1 var(--titulos);
+  cursor: pointer;
+}
+
+.saltar:active { transform: translate(4px, 4px); box-shadow: none; }
+.saltar:focus-visible { outline: 4px solid var(--texto); outline-offset: 4px; }
+
+@media (max-width: 640px) { header { padding-bottom: 9.5rem; } }

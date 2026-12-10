@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<!-- html: envuelve toda la página. lang="es" avisa de que está en español -->
+<html lang="es">
+
+<!-- head: información para el navegador. No se ve en la página -->
+<head>
+  <!-- Permite usar tildes y eñes -->
+  <meta charset="UTF-8">
+  <!-- Hace que la web se adapte al ancho del móvil -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Texto que sale en la pestaña del navegador -->
+  <title>Hugo | Videojuegos indie</title>
+  <!-- Enlace al fichero de estilos (lo crearemos en el paso 3) -->
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<!-- body: todo lo que sí se ve -->
+<body>
+
+  <!-- header: la cabecera, con nombre y frase -->
+  <header>
+    <!-- h1: el título principal. Solo hay uno por página -->
+    <h1>Hugo</h1>
+    <!-- p: un párrafo -->
+    <p>Aprendo a hacer videojuegos haciéndolos.</p>
+  </header>
+
+  <!-- main: el contenido principal -->
+  <main>
+
+    <!-- section: cada bloque de contenido. El id es su nombre interno -->
+    <section id="sobre-mi">
+      <!-- h2: título de cada sección -->
+      <h2>Sobre mí</h2>
+      <p>Tengo 22 años y no tengo estudios. Aprendo por mi cuenta, a base de probar, romper cosas y volver a empezar.</p>
+      <p>Mi meta es ser desarrollador de videojuegos indie.</p>
+    </section>
+
+    <section id="lo-que-he-hecho">
+      <h2>Lo que he hecho</h2>
+
+      <!-- article: una pieza con sentido propio. Aquí, cada proyecto -->
+      <article>
+        <!-- h3: subtítulo dentro de una sección -->
+        <h3>Salta, Croqueta</h3>
+        <p>Un juego de plataformas corto. El primero que he terminado.</p>
+      </article>
+
+      <article>
+        <h3>Mi Snake</h3>
+        <p>Un clon del clásico para aprender lo básico: movimiento, choques y puntuación.</p>
+      </article>
+
+      <article>
+        <h3>Game jam de 48 horas</h3>
+        <p>Un fin de semana, dos amigos y un juego hecho desde cero.</p>
+      </article>
+
+      <article>
+        <h3>La libreta</h3>
+        <p>30 ideas de juegos apuntadas a mano.</p>
+      </article>
+    </section>
+
+    <section id="me-gusta">
+      <h2>Me gusta</h2>
+      <!-- ul: una lista. li: cada elemento de la lista -->
+      <ul>
+        <li>Los juegos retro</li>
+        <li>Dibujar pixel art</li>
+        <li>Las pelis de terror</li>
+      </ul>
+    </section>
+
+  </main>
+
+  <!-- footer: el pie de página, con el contacto -->
+  <footer id="contacto">
+    <h2>Contacto</h2>
+    <!-- a: un enlace. mailto abre el programa de correo -->
+    <p>Escríbeme: <a href="mailto:hugo@example.com">hugo@example.com</a></p>
+  </footer>
+
+  <!-- Enlace al fichero de interactividad (lo crearemos en el paso 4) -->
+  <script src="script.js"></script>
+</body>
+</html>
