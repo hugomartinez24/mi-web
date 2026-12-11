@@ -13,6 +13,15 @@
   <!-- Favicon: el icono de la pestaña, el mismo cartucho en pequeño -->
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <!-- Enlace al fichero de estilos (lo crearemos en el paso 3) -->
+  <!-- Descripción para Google y para cuando se comparte el enlace -->
+  <meta name="description" content="Hugo, 22 años, aprende a hacer videojuegos indie por su cuenta. Pixel art, prototipos jugables y un minijuego en la cabecera.">
+  <!-- Pide las dos fuentes enseguida, sin esperar a leer el CSS -->
+  <link rel="preload" href="fuentes/press-start-2p.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fuentes/chakra-petch.woff2" as="font" type="font/woff2" crossorigin>
+  <!-- Abre la conexión con las tres APIs antes de necesitarlas -->
+  <link rel="preconnect" href="https://anibg.com">
+  <link rel="preconnect" href="https://api.open-meteo.com">
+  <link rel="preconnect" href="https://www.freetogame.com">
   <link rel="stylesheet" href="style.css">
 </head>
 
@@ -130,19 +139,19 @@
   </footer>
 
   <!-- Enlace al fichero de interactividad (lo crearemos en el paso 4) -->
-  <script src="script.js"></script>
+  <script src="script.js" defer></script>
 
   <!-- Escenario anime de fondo en la cabecera (API de AniBG) -->
   <p id="escenario"></p>
-  <script src="api.js"></script>
+  <script src="api.js" defer></script>
 
   <!-- Tiempo en Valencia (API de Open-Meteo) -->
-  <script src="tiempo.js"></script>
+  <script src="tiempo.js" defer></script>
 
   <!-- Un juego al azar en "Me gusta" (API de FreeToGame) -->
-  <script src="azar.js"></script>
+  <script src="azar.js" defer></script>
 
   <!-- Animaciones: aparición al hacer scroll y contador de cifras -->
-  <script src="animaciones.js"></script>
+  <script src="animaciones.js" defer></script>
 </body>
 </html>
