@@ -196,9 +196,13 @@ function terminar() {
     guardarRecord();
   }
   const cuenta = `${moscasComidas} ${moscasComidas === 1 ? "mosca" : "moscas"}`;
+  const faltan = record - moscasComidas;
+  let pista = "";
+  if (!esRecord && faltan === 0) pista = " ¡Has igualado el récord!";
+  else if (!esRecord) pista = ` Te ${faltan === 1 ? "ha faltado 1 mosca" : `han faltado ${faltan} moscas`} para el récord.`;
   mensaje.textContent = esRecord
     ? `¡Nuevo récord! Has comido ${cuenta}.`
-    : `¡Te ha pillado una serpiente! Has comido ${cuenta}.`;
+    : `¡Te ha pillado una serpiente! Has comido ${cuenta}.${pista}`;
   botonJugar.textContent = "Otra vez";
   pintarMarcador();
 }
