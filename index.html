@@ -72,6 +72,42 @@
       </article>
     </section>
 
+    <!-- Servicios: tres cosas que ofrezco, con icono SVG propio y botón -->
+    <section id="servicios">
+      <h2>Qué puedo hacer por ti</h2>
+
+      <!-- Cifras que se cuentan solas al llegar (contador animado, lo mueve animaciones.js) -->
+      <ul class="cifras">
+        <li><span class="cifra" data-hasta="4">4</span> juegos terminados</li>
+        <li><span class="cifra" data-hasta="48">48</span> horas de game jam</li>
+        <li><span class="cifra" data-hasta="30">30</span> ideas en la libreta</li>
+      </ul>
+
+      <div class="servicios">
+        <!-- Iconos de la misma familia: rejilla de 16 px, trazo de 2 px, sin relleno, color del texto (currentColor) -->
+        <div class="servicio">
+          <svg class="servicio-icono" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="butt" stroke-linejoin="miter" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><path d="M1 1H15V15H1Z M4 5h2 M7 8h2 M10 11h2"/></svg>
+          <h3>Pixel art para tu juego</h3>
+          <p>Personajes, enemigos y objetos dibujados a mano, con sus fotogramas de animación.</p>
+          <a class="servicio-boton" href="#contacto">Pide un sprite</a>
+        </div>
+
+        <div class="servicio">
+          <svg class="servicio-icono" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="butt" stroke-linejoin="miter" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><path d="M1 5H15V13H1Z M3 9h4 M5 7v4 M10 8h2 M12 10h2 M8 1v4"/></svg>
+          <h3>Prototipo jugable</h3>
+          <p>Tu idea convertida en algo que se puede jugar en el navegador, para probarla antes de invertir más.</p>
+          <a class="servicio-boton" href="#contacto">Pide un prototipo</a>
+        </div>
+
+        <div class="servicio">
+          <svg class="servicio-icono" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="butt" stroke-linejoin="miter" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><path d="M2 2H10V10H2Z M10 10L15 15"/></svg>
+          <h3>Testeo de juegos indie</h3>
+          <p>Juego a tu demo y te devuelvo una lista de fallos y de lo que se entiende mal, por orden de importancia.</p>
+          <a class="servicio-boton" href="#contacto">Prueba mi juego</a>
+        </div>
+      </div>
+    </section>
+
     <section id="me-gusta">
       <h2>Me gusta</h2>
       <!-- ul: una lista. li: cada elemento de la lista -->
@@ -105,5 +141,8 @@
 
   <!-- Un juego al azar en "Me gusta" (API de FreeToGame) -->
   <script src="azar.js"></script>
+
+  <!-- Animaciones: aparición al hacer scroll y contador de cifras -->
+  <script src="animaciones.js"></script>
 </body>
 </html>
