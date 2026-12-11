@@ -251,3 +251,12 @@ header .derecha { left: 76px; }
   .azar { grid-template-columns: 1fr; }
   .azar-portada { height: auto; aspect-ratio: 16 / 9; border-right: 0; border-bottom: 4px solid var(--borde); }
 }
+
+/* ===== LOGO (SVG en index.html): toma el color del h1 gracias a currentColor ===== */
+h1 .logo {
+  width: 1.15em;
+  height: 1.15em;
+  margin-right: .3em;
+  vertical-align: -.2em;
+  filter: drop-shadow(4px 4px 0 var(--moneda-sombra));
+}
