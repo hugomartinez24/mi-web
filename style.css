@@ -188,3 +188,29 @@ header .derecha { left: 76px; }
   h1 { font-size: 2.2rem; }
   .saltar { padding: 1.1rem 1.6rem; font-size: .9rem; }
 }
+
+/* ===== TARJETA DEL TIEMPO (la rellena tiempo.js) ===== */
+.tiempo {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  max-width: 34rem;
+  margin-top: 2rem;
+  padding: 1.25rem 1.5rem;
+  background: var(--panel);
+  border: 4px solid var(--borde);
+  box-shadow: 8px 8px 0 #0b0417;
+}
+
+.tiempo.cargando { min-height: 7.5rem; color: var(--texto-suave); }
+.tiempo-icono { flex: none; width: 60px; height: 70px; image-rendering: pixelated; }
+.tiempo span { display: block; }
+.tiempo-lugar { color: var(--texto-suave); font: 400 .6rem/1.6 var(--titulos); text-transform: uppercase; }
+.tiempo-grados { margin: .35rem 0 .25rem; color: var(--moneda); font: 400 1.9rem/1.2 var(--titulos); text-shadow: 3px 3px 0 var(--moneda-sombra); }
+.tiempo-estado { font-size: 1.15rem; }
+.tiempo-detalle { color: var(--texto-suave); font-size: .9rem; }
+
+@media (max-width: 640px) {
+  .tiempo { gap: 1rem; padding: 1rem; }
+  .tiempo-grados { font-size: 1.5rem; }
+}
