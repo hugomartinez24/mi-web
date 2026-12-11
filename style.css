@@ -241,3 +241,40 @@ header .derecha { left: 76px; }
 
 @media (max-width: 900px) { .juegos { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 640px) { .juegos { grid-template-columns: 1fr; } }
+
+/* ===== UN JUEGO AL AZAR, dentro de "Me gusta" (lo rellena azar.js) ===== */
+.azar {
+  display: grid;
+  grid-template-columns: minmax(0, 320px) 1fr;
+  margin-top: 2.5rem;
+  background: var(--panel);
+  border: 4px solid var(--borde);
+  box-shadow: 8px 8px 0 #0b0417;
+}
+.azar.cargando { display: block; min-height: 9rem; padding: 1.75rem; color: var(--texto-suave); }
+.azar-portada { display: block; width: 100%; height: 100%; object-fit: cover; border-right: 4px solid var(--borde); background: var(--fondo); }
+.azar-datos { padding: 1.5rem; }
+.azar-etiqueta { display: block; color: var(--texto-suave); font: 400 .6rem/1.6 var(--titulos); text-transform: uppercase; }
+.azar h3 { margin-top: .6rem; color: var(--moneda); font-size: 1rem; line-height: 1.5; }
+.azar-detalles { margin-top: .5rem; color: var(--texto-suave); font-size: .95rem; }
+.azar-botones { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 1.25rem; }
+
+.azar-boton {
+  padding: .75rem 1rem;
+  border: 0;
+  background: var(--moneda);
+  color: var(--fondo);
+  box-shadow: 4px 4px 0 var(--moneda-sombra);
+  font: 400 .65rem/1 var(--titulos);
+  text-decoration: none;
+  cursor: pointer;
+}
+.azar-boton.otro { background: var(--borde); color: var(--texto); box-shadow: 4px 4px 0 #0b0417; }
+.azar-boton:hover, .azar-boton:focus-visible { background: var(--texto); color: var(--fondo); outline: none; }
+.azar-boton:active { transform: translate(4px, 4px); box-shadow: none; }
+.azar-credito { margin-top: 1rem; color: var(--texto-suave); font-size: .85rem; }
+
+@media (max-width: 640px) {
+  .azar { grid-template-columns: 1fr; }
+  .azar-portada { height: auto; aspect-ratio: 16 / 9; border-right: 0; border-bottom: 4px solid var(--borde); }
+}
